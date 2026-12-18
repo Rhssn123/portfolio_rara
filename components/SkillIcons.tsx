@@ -37,7 +37,9 @@ const LOGOS: Record<string, Logo[]> = {
   Tableau: [{ Icon: TableauMark, color: "#E97627" }],
 };
 
-export default function SkillIcons({ name }: { name: string }) {
+export default function SkillIcons({ name, size = "md" }: { name: string; size?: "md" | "lg" }) {
+  const box = size === "lg" ? "h-20 w-20 rounded-3xl" : "h-12 w-12 rounded-2xl";
+  const px = size === "lg" ? 44 : 26;
   const logos = LOGOS[name] ?? [{ Icon: FaCode, color: "#3b82f6" }];
 
   return (
@@ -45,10 +47,10 @@ export default function SkillIcons({ name }: { name: string }) {
       {logos.map(({ Icon, color }, i) => (
         <span
           key={i}
-          className="flex h-12 w-12 items-center justify-center rounded-2xl"
+          className={`flex ${box} items-center justify-center`}
           style={{ backgroundColor: `${color}1f` }}
         >
-          <Icon size={26} color={color} />
+          <Icon size={px} color={color} />
         </span>
       ))}
     </div>

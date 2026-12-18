@@ -7,6 +7,12 @@ import ProjectCard from "@/components/ProjectCard-s";
 import SkillIcons from "@/components/SkillIcons";
 import ContactCTA from "@/components/ContactCTA";
 import WhaleSceneLoader from "@/components/ocean/WhaleSceneLoader";
+import SkillShore from "@/components/SkillShore"; 
+import BeachDecor from "@/components/ui/BeachDecor";
+import DepthDecor from "@/components/ui/DepthDecor";
+import DiveCard from "@/components/DiveCard";
+import TwilightDecor from "@/components/ui/TwilightDecor";
+import ExperienceBubbles from "@/components/ExperienceBubbles";
 import {
   profile,
   hardSkills,
@@ -33,9 +39,9 @@ function Heading({ eyebrow, title }: { eyebrow: string; title: string }) {
 
 export default function Home() {
   const stats = [
-    { value: experiences.length, label: "Magang" },
+    { value: experiences.length, label: "Experience Working" },
     { value: projects.length, label: "Project" },
-    { value: certificates.length + achievements.length, label: "Sertifikat & prestasi" },
+    { value: certificates.length + achievements.length, label: "Certificates & Achievements" },
   ];
 
   return (
@@ -66,13 +72,13 @@ export default function Home() {
             </p>
             <div className="fade-up delay-3 mt-8 flex flex-wrap gap-3">
               <Link href="/projects" className={btnPrimary}>
-                Lihat project
+                Project
               </Link>
               <a href={profile.resume} target="_blank" rel="noreferrer" className={btnGhost}>
                 Download CV
               </a>
               <Link href="/contact" className={btnGhost}>
-                Hubungi saya
+                Contact Me
               </Link>
             </div>
           </div>
@@ -80,17 +86,17 @@ export default function Home() {
           <div className="relative h-[340px] sm:h-[460px] md:h-[560px]">
             <WhaleSceneLoader />
             <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-sea-ink/65 backdrop-blur">
-              Coba klik pausnya
+              Try click the whale
             </p>
           </div>
         </div>
       </Section>
 
       {/* TENTANG & SKILL: air dangkal */}
-      <Section id="tentang" tone="foam" tint="mint" bubbles={8} seed={3} className="pb-28 pt-20 sm:pt-28">
+      <Section id="tentang" tone="beach" decor={<BeachDecor />} bubbles={6} seed={3} className="pb-28 pt-20 sm:pt-28">
         <div className="grid gap-12 md:grid-cols-[1fr_1.15fr] md:items-start">
           <div>
-            <Heading eyebrow="Tentang" title="Sedikit tentang saya" />
+            <Heading eyebrow="About" title="About Me" />
             <p className="mt-5 leading-relaxed text-sea-ink/75">{profile.about}</p>
             <div className="mt-8 grid grid-cols-3 gap-3">
               {stats.map((s) => (
@@ -109,7 +115,7 @@ export default function Home() {
             <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-sea-ink/55">
               Tech & tools
             </h3>
-            <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {/* <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
               {hardSkills.map((s) => (
                 <TiltCard
                   key={s.name}
@@ -119,16 +125,40 @@ export default function Home() {
                   <p className="mt-4 text-sm font-semibold">{s.name}</p>
                 </TiltCard>
               ))}
+            </div> */}
+            <div className="mt-4">
+                <SkillShore skills={hardSkills} />
             </div>
           </div>
         </div>
       </Section>
 
       {/* PENGALAMAN & PENDIDIKAN: pasir pantai */}
-      <Section id="pengalaman" tone="sand" tint="pink" bubbles={8} seed={5} className="pb-28 pt-20 sm:pt-28">
+      <Section id="Experience" tone="foam" tint="mint" decor={<DepthDecor />} bubbles={6} seed={5} className="pb-28 pt-20 sm:pt-28">
+        <Heading eyebrow="Experience" title="Work Experience" />
+        <ExperienceBubbles items={experiences} />
+
+        <div className="mt-16">
+            <Heading eyebrow="Education" title="Education" />
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {education.map((e) => (
+                <TiltCard
+                key={e.institution}
+                className="rounded-2xl border border-white/80 bg-white/75 p-6 shadow-[0_12px_30px_-18px_rgba(30,90,120,0.4)] backdrop-blur"
+                >
+                <h3 className="text-lg font-bold">{e.institution}</h3>
+                <p className="mt-1 text-sm text-sea-ink/75">{e.degree}</p>
+                <p className="mt-3 text-sm font-semibold text-sea-blue-dark">{e.note}</p>
+                <p className="mt-1 text-xs font-medium text-sea-ink/55">{e.period}</p>
+                </TiltCard>
+            ))}
+            </div>
+        </div>
+        </Section>
+      {/* <Section id="Experience" tone="sand" tint="pink" bubbles={8} seed={5} className="pb-28 pt-20 sm:pt-28">
         <div className="grid gap-14 md:grid-cols-[1.4fr_1fr]">
           <div>
-            <Heading eyebrow="Pengalaman" title="Tempat saya belajar di lapangan" />
+            <Heading eyebrow="Experience" title="Work Experience" />
             <div className="mt-8 space-y-6 border-l-2 border-sea-blue/25 pl-6 sm:pl-8">
               {experiences.map((e) => (
                 <div key={e.company} className="relative">
@@ -150,7 +180,7 @@ export default function Home() {
           </div>
 
           <div>
-            <Heading eyebrow="Pendidikan" title="Bangku kuliah" />
+            <Heading eyebrow="Education" title="College Years" />
             <div className="mt-8 space-y-4">
               {education.map((e) => (
                 <TiltCard
@@ -166,16 +196,16 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </Section>
+      </Section> */}
 
       {/* PROJECT: laguna */}
-      <Section id="project" tone="lagoon" tint="blue" bubbles={9} seed={6} className="pb-28 pt-20 sm:pt-28">
+      {/* <Section id="project" tone="lagoon" tint="blue" bubbles={9} seed={6} className="pb-28 pt-20 sm:pt-28">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Heading eyebrow="Karya" title="Project pilihan" />
+            <Heading eyebrow="Karya" title="Projects" />
           </div>
           <Link href="/projects" className="text-sm font-semibold text-sea-blue-dark hover:underline">
-            Lihat semua →
+            Detail Project →
           </Link>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
@@ -183,29 +213,50 @@ export default function Home() {
             <ProjectCard key={p.slug} {...p} />
           ))}
         </div>
-      </Section>
+      </Section> */}
 
-      {/* SERTIFIKAT & PRESTASI: terumbu karang */}
-      <Section id="prestasi" tone="coral" tint="pink" bubbles={8} seed={8} className="pb-28 pt-20 sm:pt-28">
-        <Heading eyebrow="Pencapaian" title="Prestasi & sertifikat" />
+      <Section id="project" tone="twilight" decor={<TwilightDecor />} bubbles={5} seed={6} className="pb-28 pt-20 sm:pt-28">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Karya</p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Projects</h2>
+            <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-white/5 px-3 py-1 text-xs font-medium text-cyan-100">
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 motion-safe:animate-pulse" />
+                Gerakkan kursor sebagai senter penyelam
+            </p>
+            </div>
+            <Link href="/projects" className="text-sm font-semibold text-cyan-200 hover:underline">
+            Detail Project →
+            </Link>
+        </div>
+        <div className="mt-12 grid gap-7 sm:grid-cols-2">
+            {projects.slice(0, 4).map((p, i) => (
+            <DiveCard key={p.slug} {...p} index={i} />
+            ))}
+        </div>
+        </Section>
+
+      {/* SERTIFIKAT & achievements: terumbu karang */}
+      <Section id="achievements" tone="coral" tint="pink" bubbles={8} seed={8} className="pb-28 pt-20 sm:pt-28">
+        <Heading eyebrow="Pencapaian" title="Achievements & Certificates" />
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {[
-            ...achievements.map((a) => ({ ...a, kind: "prestasi" as const })),
-            ...certificates.map((c) => ({ ...c, kind: "sertifikat" as const })),
+            ...achievements.map((a) => ({ ...a, kind: "achievements" as const })),
+            ...certificates.map((c) => ({ ...c, kind: "certificates" as const })),
           ].map((c) => (
             <TiltCard key={c.title} max={5}>
               <a
-                href={c.file}
+                // href={c.file}
                 target="_blank"
                 rel="noreferrer"
                 className="flex h-full items-start gap-4 rounded-2xl border border-white/80 bg-white/75 p-5 shadow-[0_12px_30px_-18px_rgba(200,70,110,0.4)] backdrop-blur"
               >
                 <span
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-lg ${
-                    c.kind === "prestasi" ? "bg-amber-100 text-amber-600" : "bg-sky-100 text-sky-600"
+                    c.kind === "achievements" ? "bg-amber-100 text-amber-600" : "bg-sky-100 text-sky-600"
                   }`}
                 >
-                  {c.kind === "prestasi" ? <FaTrophy /> : <FaAward />}
+                  {c.kind === "achievements" ? <FaTrophy /> : <FaAward />}
                 </span>
                 <span>
                   <span className="block text-sm font-semibold leading-snug">{c.title}</span>
