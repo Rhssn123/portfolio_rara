@@ -1,49 +1,127 @@
-/* @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-} */
-
-@import "tailwindcss";
-
 @import "tailwindcss";
 
 @theme {
-  --color-accent: #6366f1;
-  --color-accent-soft: #eef2ff;
+  --color-sea-ink: #14304f;
+  --color-sea-sky: #e4f3ff;
+  --color-sea-foam: #e3f6ef;
+  --color-sea-sand: #fff2e4;
+  --color-sea-lagoon: #e3e8ff;
+  --color-sea-coral: #ffe8ee;
+  --color-sea-deep: #1f3b63;
+  --color-sea-blue: #3b82f6;
+  --color-sea-blue-dark: #2563eb;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+/* ---------- muncul perlahan saat halaman dibuka ---------- */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
-.fade-up { animation: fade-up 0.6s ease-out both; }
+.fade-up { animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .delay-1 { animation-delay: 0.1s; }
 .delay-2 { animation-delay: 0.2s; }
 .delay-3 { animation-delay: 0.3s; }
+
+/* ---------- gelembung per section ---------- */
+.bubble {
+  position: absolute;
+  z-index: 20;
+  border-radius: 9999px;
+  pointer-events: none; /* di layar kecil hanya hiasan, supaya tidak menutupi tombol */
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.95) 0 7%, rgba(255, 255, 255, 0) 8%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06) 55%, var(--tint, rgba(120, 180, 255, 0.3)) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 20px -8px rgba(60, 120, 200, 0.28);
+  animation:
+    bubble-float var(--dur, 9s) ease-in-out var(--delay, 0s) infinite,
+    bubble-appear 0.7s ease-out;
+}
+@media (min-width: 1024px) {
+  .bubble { pointer-events: auto; cursor: pointer; }
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  opacity: 0;
+}
+.bubble.is-popped {
+  pointer-events: none;
+  animation: bubble-pop 0.4s ease-out forwards;
+}
+.bubble.is-popped::after {
+  animation: bubble-ring 0.5s ease-out forwards;
+}
+@keyframes bubble-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25%      { transform: translate3d(8px, -14px, 0); }
+  50%      { transform: translate3d(-6px, -26px, 0); }
+  75%      { transform: translate3d(10px, -12px, 0); }
+}
+@keyframes bubble-appear {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes bubble-pop {
+  0%   { transform: scale(1);    opacity: 1; }
+  40%  { transform: scale(1.25); opacity: 0.9; }
+  100% { transform: scale(1.5);  opacity: 0; }
+}
+@keyframes bubble-ring {
+  0%   { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0;   transform: scale(1.9); }
+}
+
+/* ---------- awan di hero ---------- */
+.cloud {
+  position: absolute;
+  left: 0;
+  width: var(--w, 220px);
+  height: calc(var(--w, 220px) * 0.3);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.8);
+  animation: cloud-drift var(--dur, 90s) linear var(--delay, 0s) infinite;
+}
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 9999px;
+}
+.cloud::before { width: 42%; height: 130%; left: 14%; top: -62%; }
+.cloud::after  { width: 32%; height: 100%; right: 16%; top: -42%; }
+@keyframes cloud-drift {
+  from { transform: translateX(-35vw); }
+  to   { transform: translateX(125vw); }
+}
+
+/* ---------- bintang di section gelap ---------- */
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: #fff;
+  animation: twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50%      { opacity: 0.95; transform: scale(1.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble, .cloud, .star, .fade-up { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
