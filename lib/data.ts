@@ -22,15 +22,25 @@ export const education = [
 ];
 
 export const experiences = [
+    {
+    company: "PT Bank Negara Indonesia Tbk",
+    role: "IT & Digital Operations Intern",
+    period: "Sep 2026 – Present",
+    points: [
+      "Learning the managed applications and architecture of the Application Development division.", 
+      "Gaining hands-on exposure to webMethods as an enterprise integration platform, including manual API testing using Postman.", 
+      "Supporting IT & Digital Operations administration, including data recording and document management per BNI governance standards.",
+    ],
+  },
   {
     company: "Sibiti",
     role: "Fullstack Developer Intern",
     period: "Jan 2025 – Jul 2025",
     points: [
-      "Menjaga dan mengoptimalkan performa aplikasi web, termasuk debugging dan troubleshooting.",
-      "Memperbarui dan mengembangkan fitur sesuai kebutuhan bisnis.",
-      "Mengelola dan meningkatkan efisiensi backend serta performa database.",
-      "Berkolaborasi dengan tim untuk menjaga stabilitas dan keamanan sistem.",
+      "Maintaining and optimizing web application performance, including debugging and troubleshooting.",
+      "Updating and developing features according to business needs.",
+      "Managing and improving backend efficiency and database performance.",
+      "Collaborating with teams to maintain system stability and security.",
     ],
   },
   {
@@ -38,9 +48,9 @@ export const experiences = [
     role: "Sales & Marketing Intern — RLEGS",
     period: "Feb 2025 – Jun 2025",
     points: [
-      "Melakukan analisis dan identifikasi pelanggan menggunakan tools IVCA untuk mempertajam segmentasi dan targeting pasar.",
-      "Berkolaborasi lintas tim untuk mengoptimalkan engagement dan kepuasan pelanggan.",
-      "Memberikan insight dan rekomendasi berbasis data untuk meningkatkan penawaran layanan dan revenue.",
+      "Conducting analysis and customer identification using IVCA tools to refine market segmentation and targeting.",
+      "Collaborating across teams to optimize customer engagement and satisfaction.",
+      "Providing data-driven insights and recommendations to enhance service offerings and revenue.",
     ],
   },
 ];

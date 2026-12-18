@@ -7,6 +7,8 @@ import Stars from "./Stars";
 const TONES = {
   sky: { bg: "bg-sea-sky", wave: "text-sea-sky", glow: "bg-sky-200/60", glowL: "bg-white/50" },
   foam: { bg: "bg-sea-foam", wave: "text-sea-foam", glow: "bg-emerald-200/50", glowL: "bg-white/50" },
+  beach: { bg: "beach-bg", wave: "text-[#fbf3e3]", glow: "bg-amber-100/60", glowL: "bg-white/60" },
+  twilight: { bg: "twilight-bg", wave: "text-[#4a97dc]", glow: "bg-cyan-300/15", glowL: "bg-sky-200/15" },
   sand: { bg: "bg-sea-sand", wave: "text-sea-sand", glow: "bg-orange-200/50", glowL: "bg-white/50" },
   lagoon: { bg: "bg-sea-lagoon", wave: "text-sea-lagoon", glow: "bg-indigo-200/60", glowL: "bg-white/50" },
   coral: { bg: "bg-sea-coral", wave: "text-sea-coral", glow: "bg-rose-200/60", glowL: "bg-white/50" },
@@ -45,7 +47,7 @@ export default function Section({
       {wave && <Wave className={t.wave} />}
 
       {/* dekorasi latar */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div aria-hidden className={`pointer-events-none absolute inset-0 ${tone === "beach" ? "overflow-x-clip" : "overflow-hidden"}`}>
         <div className={`absolute -left-24 top-8 h-72 w-72 rounded-full ${t.glowL} blur-3xl`} />
         <div className={`absolute -right-16 bottom-0 h-80 w-80 rounded-full ${t.glow} blur-3xl`} />
         {decor}
