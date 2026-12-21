@@ -21,6 +21,11 @@ const MINI = [
   { l: "88%", t: "30%", s: 46, c: 1, d: "-4s" }, { l: "2%", t: "80%", s: 40, c: 2, d: "-6s" },
   { l: "50%", t: "86%", s: 22, c: 1, d: "-2.5s" }, { l: "90%", t: "84%", s: 32, c: 3, d: "-7s" },
   { l: "18%", t: "52%", s: 20, c: 0, d: "-1.5s" }, { l: "47%", t: "26%", s: 18, c: 3, d: "-8s" },
+  { l: "14%", t: "92%", s: 28, c: 0, d: "-4.5s" }, { l: "64%", t: "30%", s: 30, c: 2, d: "-6.5s" },
+  { l: "80%", t: "10%", s: 20, c: 3, d: "-3.5s" }, { l: "42%", t: "58%", s: 26, c: 1, d: "-9s" },
+  { l: "96%", t: "56%", s: 36, c: 0, d: "-2s" }, { l: "37%", t: "92%", s: 18, c: 2, d: "-5.5s" },
+  { l: "70%", t: "92%", s: 44, c: 1, d: "-7.5s" }, { l: "8%", t: "36%", s: 24, c: 3, d: "-1.2s" },
+  { l: "84%", t: "70%", s: 26, c: 2, d: "-6.2s" }, { l: "22%", t: "30%", s: 16, c: 0, d: "-4.2s" },
 ];
 const DOCK = 130; // ukuran gelembung saat berbaris di kiri
 const GAP = 44;
@@ -34,6 +39,39 @@ export default function ExperienceBubbles({ items }: { items: Experience[] }) {
   const [burst, setBurst] = useState<{ i: number; k: number } | null>(null);
   const pushRefs = useRef<(HTMLDivElement | null)[]>([]);
   const stageRef = useRef<HTMLDivElement>(null);
+  const miniRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const [popped, setPopped] = useState<Record<number, number>>({});
+
+  // Letuskan gelembung; yang berdekatan ikut meletus berantai, lalu muncul lagi.
+  const popOne = (k: number, delay = 0) => {
+    window.setTimeout(() => {
+      setPopped((p) => (p[k] !== undefined ? p : { ...p, [k]: Date.now() }));
+      window.setTimeout(
+        () =>
+          setPopped((p) => {
+            const n = { ...p };
+            delete n[k];
+            return n;
+          }),
+        3200 + (k % 5) * 350,
+      );
+    }, delay);
+  };
+  const popMini = (k: number) => {
+    const el = miniRefs.current[k];
+    if (el) {
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      miniRefs.current.forEach((o, j) => {
+        if (!o || j === k) return;
+        const q = o.getBoundingClientRect();
+        const d = Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy);
+        if (d < 150) popOne(j, 70 + d * 2.4);
+      });
+    }
+    popOne(k);
+  };
   const docked = open !== null;
   const stageH = Math.max(440, items.length * (DOCK + GAP));
 
@@ -79,14 +117,46 @@ export default function ExperienceBubbles({ items }: { items: Experience[] }) {
       className="relative mt-10 flex flex-wrap justify-center gap-5 md:block md:min-h-[var(--sh)]"
       style={{ ["--sh" as string]: `${stageH}px` }}
     >
-      {MINI.map((m, k) => (
-        <span
-          key={k}
-          aria-hidden
-          className={`orb-mini pointer-events-none absolute z-0 hidden transition-opacity duration-500 md:block ${docked ? "opacity-0" : "opacity-100"}`}
-          style={{ left: m.l, top: m.t, width: m.s, height: m.s, ["--c" as string]: TINTS[m.c], ["--bd" as string]: m.d, ["--fd" as string]: `${6 + (k % 4)}s` }}
-        />
-      ))}
+      {MINI.map((m, k) => {
+        const isPopped = popped[k] !== undefined;
+        return (
+          <span
+            key={`${k}-${popped[k] ?? "b"}`}
+            ref={(el) => {
+              miniRefs.current[k] = el;
+            }}
+            className={`mini-appear absolute z-0 hidden transition-opacity duration-500 md:block ${docked ? "pointer-events-none opacity-0" : "opacity-100"}`}
+            style={{ left: m.l, top: m.t, width: m.s, height: m.s }}
+          >
+            {isPopped ? (
+              <>
+                <span aria-hidden className="pop-ring pointer-events-none absolute inset-0 rounded-full border-2 border-white" />
+                {Array.from({ length: 7 }, (_, q) => {
+                  const ang = (q / 7) * Math.PI * 2;
+                  const r = m.s * 0.9 + 14;
+                  return (
+                    <span
+                      key={q}
+                      aria-hidden
+                      className="foam-dot pointer-events-none absolute left-1/2 top-1/2 h-2 w-2 rounded-full border border-white bg-white/80"
+                      style={{ ["--tx" as string]: `${Math.round(Math.cos(ang) * r)}px`, ["--ty" as string]: `${Math.round(Math.sin(ang) * r)}px`, ["--d" as string]: "0s" }}
+                    />
+                  );
+                })}
+              </>
+            ) : (
+              <button
+                type="button"
+                tabIndex={-1}
+                aria-hidden
+                onClick={() => popMini(k)}
+                className="orb-mini block h-full w-full cursor-pointer transition-[scale] duration-200 hover:scale-110 active:scale-90"
+                style={{ ["--c" as string]: TINTS[m.c], ["--bd" as string]: m.d, ["--fd" as string]: `${6 + (k % 4)}s` }}
+              />
+            )}
+          </span>
+        );
+      })}
 
       {items.map((e, i) => {
         const f = FREE[i % FREE.length];
@@ -198,7 +268,7 @@ export default function ExperienceBubbles({ items }: { items: Experience[] }) {
 
       {!docked && (
         <p className="w-full text-center text-xs text-sea-ink/55 md:absolute md:-top-7 md:right-0 md:w-auto md:text-right">
-          Klik sebuah gelembung untuk membuka ceritanya
+          klik gelembung besar untuk melihat detail.
         </p>
       )}
     </div>
