@@ -126,8 +126,12 @@ html {
   html { scroll-behavior: auto; }
 }
 
+/* Warna paling atas tiap section bergradasi. Dipakai juga oleh gelombang pemisah,
+   jadi ubah di sini saja maka latar dan gelombang otomatis sama. */
+:root { --beach-top: #fbf3e3; --twilight-top: #4a97dc; }
+
 /* ===== Pantai (Tentang & Skill) ===== */
-.beach-bg { background: linear-gradient(180deg, #fbf3e3 0%, #f8ecd6 55%, #f3e4c8 100%); }
+.beach-bg { background: linear-gradient(180deg, var(--beach-top) 0%, #f8ecd6 55%, #f3e4c8 100%); }
 .sand-grain {
   background-image:
     radial-gradient(rgba(190,150,95,0.16) 1px, transparent 1.5px),
@@ -258,7 +262,7 @@ html {
 }
 
 /* ===== Laut remang (Project) ===== */
-.twilight-bg { background: linear-gradient(180deg, #4a97dc 0%, #3a96cb 38%, #2f9db8 72%, #45a6e1 100%); }
+.twilight-bg { background: linear-gradient(180deg, var(--twilight-top) 0%, #3a80cb 38%, #2f6bb8 72%, #2859a3 100%); }
 @property --mx { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
 @property --my { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
 .dive-img { animation: torch-scan 11s ease-in-out infinite; }
@@ -275,7 +279,7 @@ html {
 }
 .dive-glow {
   mix-blend-mode: screen;
-  background: radial-gradient(circle 110px at var(--mx) var(--my), rgba(170, 235, 255, 0.5) 0%, rgba(170, 235, 255, 0) 100%);
+  background: radial-gradient(circle 110px at var(--mx) var(--my), rgba(170, 235, 255, 0.18) 0%, rgba(170, 235, 255, 0) 100%);
 }
 .dive-card { animation: dive-pulse 5s ease-in-out infinite; transition: border-color 0.3s; }
 .dive-card:hover { border-color: rgba(125, 235, 255, 0.7); }
@@ -305,3 +309,95 @@ html {
   .plankton { opacity: 0.6; }
   .fish { display: none; }
 }
+
+/* ===== Gerak & kehidupan ===== */
+.rv { opacity: 0; translate: 0 36px; scale: 0.96; }
+
+/* hero */
+.sun {
+  background: radial-gradient(circle, rgba(255, 244, 200, 0.95) 0%, rgba(255, 236, 170, 0.55) 28%, rgba(255, 236, 170, 0) 66%);
+  animation: sun-pulse 7s ease-in-out infinite;
+}
+@keyframes sun-pulse { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.08); opacity: 1; } }
+.bird { position: absolute; left: 0; animation: bird-fly 38s linear infinite; }
+.bird-rev { animation-name: bird-fly-rev; }
+@keyframes bird-fly {
+  0% { transform: translate(-12vw, 0); }
+  25% { transform: translate(22vw, -26px); }
+  50% { transform: translate(56vw, 8px); }
+  75% { transform: translate(88vw, -22px); }
+  100% { transform: translate(115vw, 0); }
+}
+@keyframes bird-fly-rev {
+  0% { transform: translate(115vw, 0) scaleX(-1); }
+  50% { transform: translate(50vw, -20px) scaleX(-1); }
+  100% { transform: translate(-12vw, 0) scaleX(-1); }
+}
+.bird-wing { transform-box: fill-box; transform-origin: 50% 100%; animation: bird-flap 0.55s ease-in-out infinite alternate; }
+@keyframes bird-flap { from { transform: scaleY(1); } to { transform: scaleY(-0.55); } }
+
+/* makhluk laut */
+.school { position: absolute; left: 0; animation: school-swim 45s linear infinite; }
+.school-rev { animation-name: school-swim-rev; }
+@keyframes school-swim { from { transform: translateX(-30vw); } to { transform: translateX(115vw); } }
+@keyframes school-swim-rev { from { transform: translateX(115vw); } to { transform: translateX(-30vw); } }
+.fish-bob { animation: fish-bob 2.8s ease-in-out var(--fd, 0s) infinite; }
+@keyframes fish-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.fish-tail { transform-box: fill-box; transform-origin: 0% 50%; animation: tail-wag 0.45s ease-in-out var(--fd, 0s) infinite alternate; }
+@keyframes tail-wag { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+
+.jelly { animation: jelly-drift 16s ease-in-out infinite; }
+@keyframes jelly-drift {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(18px, -46px); }
+  60% { transform: translate(-14px, -90px); }
+  80% { transform: translate(8px, -40px); }
+}
+.jelly-bell { transform-box: fill-box; transform-origin: 50% 0%; animation: jelly-pulse 2.8s ease-in-out infinite; }
+@keyframes jelly-pulse { 0%, 100% { transform: scale(1, 1); } 45% { transform: scale(1.08, 0.86); } }
+.tent { transform-box: fill-box; transform-origin: 50% 0%; animation: tent-sway 2.8s ease-in-out infinite; }
+.tent.t2 { animation-delay: -0.4s; } .tent.t3 { animation-delay: -0.9s; } .tent.t4 { animation-delay: -1.4s; }
+@keyframes tent-sway { 0%, 100% { transform: skewX(-7deg) scaleY(1); } 45% { transform: skewX(7deg) scaleY(0.9); } }
+
+.stream-b { bottom: 0; opacity: 0; animation: stream-rise 9s linear infinite; }
+@keyframes stream-rise {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  10% { opacity: 0.85; }
+  50% { transform: translate(var(--sx, 10px), -280px) scale(0.9); }
+  100% { transform: translate(calc(var(--sx, 10px) * -0.6), -560px) scale(1.1); opacity: 0; }
+}
+
+.whale-pass { animation: school-swim 130s linear infinite; }
+.whale-bob { animation: whale-bob 9s ease-in-out infinite; }
+@keyframes whale-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(-1.5deg); } }
+
+/* kepiting di pantai: berjalan, berhenti, berjalan lagi */
+.crab { animation: crab-run 46s linear infinite; }
+@keyframes crab-run {
+  0% { transform: translateX(-10vw); }
+  18% { transform: translateX(22vw); }
+  26% { transform: translateX(22vw); }
+  50% { transform: translateX(58vw); }
+  58% { transform: translateX(58vw); }
+  100% { transform: translateX(112vw); }
+}
+.crab-bob { animation: crab-bob 0.35s ease-in-out infinite alternate; }
+@keyframes crab-bob { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-2.5px) rotate(2deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sun, .bird, .bird-wing, .school, .fish-bob, .fish-tail, .jelly, .jelly-bell, .tent, .stream-b, .whale-pass, .whale-bob, .crab, .crab-bob { animation: none !important; }
+  .rv { opacity: 1; translate: none; scale: none; }
+  .stream-b, .bird, .school, .whale-pass, .crab { display: none; }
+}
+
+/* ===== Dasar laut 10 m & gelembung yang bisa diletuskan ===== */
+.plant { transform-box: fill-box; transform-origin: 50% 100%; animation: plant-sway 5s ease-in-out infinite; }
+@keyframes plant-sway { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+.coral { animation-name: plant-sway-s; }
+@keyframes plant-sway-s { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+.tent-sea { transform-origin: 50% 100%; transform-box: fill-box; animation: plant-sway 3s ease-in-out infinite; }
+.mini-appear { animation: mini-appear 0.7s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes mini-appear { from { scale: 0; opacity: 0; } to { scale: 1; opacity: 1; } }
+.pop-ring { animation: pop-ring 0.55s ease-out both; }
+@keyframes pop-ring { from { transform: scale(0.6); opacity: 0.95; } to { transform: scale(2.1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .plant, .tent-sea, .mini-appear, .pop-ring { animation: none !important; } }

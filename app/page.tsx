@@ -13,6 +13,7 @@ import DepthDecor from "@/components/ui/DepthDecor";
 import DiveCard from "@/components/DiveCard";
 import TwilightDecor from "@/components/ui/TwilightDecor";
 import ExperienceBubbles from "@/components/ExperienceBubbles";
+import DepthGauge from "@/components/motion/DepthGauge";
 import {
   profile,
   hardSkills,
