@@ -8,7 +8,7 @@ const links = [
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-white/60 bg-white/65 backdrop-blur-md">
+    <header className="sticky top-0 z-[100] border-b border-white/60 bg-white/90 backdrop-blur-md">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">
           <span
